@@ -134,7 +134,7 @@ def to_tm(m):
 big = 1000
 top = solid ^ Manifold.cube([big, big, big]).translate([-big / 2, -big / 2, 0])
 bot = solid ^ Manifold.cube([big, big, big]).translate([-big / 2, -big / 2, -big])
-bot = bot.mirror([0, 0, 1])   # šev dolů na podložku
+bot = bot.rotate([180, 0, 0])   # šev dolů na podložku; otočit, ne zrcadlit (zrcadlo dá druhou horní polovinu)
 out = {}
 for name, m in (("horni_hlavy_sroubu", top), ("dolni_matice", bot)):
     t = to_tm(m); t.apply_translation(-np.array([t.bounds.mean(0)[0], t.bounds.mean(0)[1], t.bounds[0][2]]))
